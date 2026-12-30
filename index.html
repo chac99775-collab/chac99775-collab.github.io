@@ -480,6 +480,30 @@ section{padding:96px 0}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
 }
+/* ---------- 멀티페이지(탭 전환) 스타일 ---------- */
+[data-page] {
+  display: none;
+}
+[data-page].is-active-page {
+  display: block;
+  animation: pageFadeIn 0.22s ease both;
+}
+@keyframes pageFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.main-nav a.is-active {
+  color: #1F3A31;
+  font-weight: 700;
+}
+.main-nav a.is-active::after {
+  content: "";
+  display: block;
+  height: 2px;
+  background: #C29B48;
+  border-radius: 2px;
+  margin-top: 3px;
+}
 </style>
 </head>
 <body>
@@ -489,7 +513,7 @@ section{padding:96px 0}
 <!-- ================= 헤더 ================= -->
 <header class="site-header">
   <div class="container header-inner">
-    <a class="logo" href="#top" aria-label="엄마표 학습 자료실 홈">
+    <a class="logo" href="#home" aria-label="엄마표 학습 자료실 홈">
       <span class="logo-mark" aria-hidden="true">엄</span>
       <span class="logo-text">엄마표 학습 자료실</span>
     </a>
@@ -499,10 +523,11 @@ section{padding:96px 0}
     </button>
     <nav class="main-nav" id="main-nav" aria-label="주요 메뉴">
       <ul>
+        <li><a href="#home">홈</a></li>
         <li><a href="#materials">자료실</a></li>
-        <li><a href="#quiz-apps">무료 퀴즈 앱</a></li>
+        <li><a href="#apps">무료 퀴즈 앱</a></li>
         <li><a href="#schedule">2027 시험일정</a></li>
-        <li><a href="#channels">바로가기</a></li>
+        <li><a href="#links">바로가기</a></li>
       </ul>
     </nav>
   </div>
@@ -511,7 +536,7 @@ section{padding:96px 0}
 <main id="top">
 
   <!-- ================= 히어로 ================= -->
-  <section class="hero" aria-labelledby="hero-title">
+  <section class="hero" data-page="home" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="hero-eyebrow"><span class="dot" aria-hidden="true"></span>두 딸을 가르치는 엄마가 직접 만든</span>
@@ -538,7 +563,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 3가지 약속 ================= -->
-  <section class="promise" aria-labelledby="promise-title">
+  <section class="promise" data-page="home" aria-labelledby="promise-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">우리의 약속</span>
@@ -580,7 +605,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 자료실 ================= -->
-  <section class="materials" id="materials" aria-labelledby="materials-title">
+  <section class="materials" id="materials" data-page="materials" aria-labelledby="materials-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">자료실</span>
@@ -689,7 +714,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 무료 vs 전체 ================= -->
-  <section class="compare" aria-labelledby="compare-title">
+  <section class="compare" data-page="materials" aria-labelledby="compare-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">무료 vs 전체</span>
@@ -746,7 +771,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 무료 한자 퀴즈 앱 ================= -->
-  <section class="quiz" id="quiz-apps" aria-labelledby="quiz-title">
+  <section class="quiz" id="quiz-apps" data-page="apps" aria-labelledby="quiz-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">무료 퀴즈 앱</span>
@@ -838,7 +863,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 2027 시험일정 ================= -->
-  <section class="schedule" id="schedule" aria-labelledby="schedule-title">
+  <section class="schedule" id="schedule" data-page="schedule" aria-labelledby="schedule-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">2027 시험일정</span>
@@ -990,7 +1015,7 @@ section{padding:96px 0}
   </section>
 
   <!-- ================= 채널 바로가기 ================= -->
-  <section class="channels" id="channels" aria-labelledby="channels-title">
+  <section class="channels" id="channels" data-page="links" aria-labelledby="channels-title">
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">채널 안내</span>
@@ -1073,7 +1098,7 @@ section{padding:96px 0}
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="logo" href="#top" aria-label="엄마표 학습 자료실 맨 위로">
+        <a class="logo" href="#home" aria-label="엄마표 학습 자료실 맨 위로">
           <span class="logo-mark" aria-hidden="true">엄</span>
           <span class="logo-text">엄마표 학습 자료실</span>
         </a>
@@ -1082,10 +1107,11 @@ section{padding:96px 0}
       <nav class="footer-col" aria-label="푸터 바로가기">
         <h4>바로가기</h4>
         <ul>
+          <li><a href="#home">홈</a></li>
           <li><a href="#materials">자료실</a></li>
-          <li><a href="#quiz-apps">무료 퀴즈 앱</a></li>
+          <li><a href="#apps">무료 퀴즈 앱</a></li>
           <li><a href="#schedule">2027 시험일정</a></li>
-          <li><a href="#channels">전체 채널</a></li>
+          <li><a href="#links">전체 채널</a></li>
         </ul>
       </nav>
       <nav class="footer-col" aria-label="푸터 채널">
@@ -1175,6 +1201,51 @@ section{padding:96px 0}
       applyFilter(tab.dataset.filter);
     });
   });
+
+  /* ---------- 5개 탭 해시 라우팅 ---------- */
+  var pageSections = Array.prototype.slice.call(document.querySelectorAll("[data-page]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".main-nav a"));
+  var routeAlias = {
+    "": "home",
+    "top": "home",
+    "home": "home",
+    "materials": "materials",
+    "apps": "apps",
+    "quiz-apps": "apps",
+    "schedule": "schedule",
+    "links": "links",
+    "channels": "links"
+  };
+
+  function showPage(rawHash, shouldScroll) {
+    var key = (rawHash || "").replace(/^#/, "");
+    var page = routeAlias[key] || "home";
+    pageSections.forEach(function (sec) {
+      if (sec.dataset.page === page) {
+        sec.classList.add("is-active-page");
+      } else {
+        sec.classList.remove("is-active-page");
+      }
+    });
+    navLinks.forEach(function (link) {
+      var target = (link.getAttribute("href") || "").replace(/^#/, "");
+      if (target === page) {
+        link.classList.add("is-active");
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("is-active");
+        link.removeAttribute("aria-current");
+      }
+    });
+    if (shouldScroll) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }
+
+  window.addEventListener("hashchange", function () {
+    showPage(window.location.hash, true);
+  });
+  showPage(window.location.hash, false);
 
   /* 필터 애니메이션이 끝난 뒤 클래스를 정리해 hover 효과와 충돌하지 않게 함 */
   grid.addEventListener("animationend", function (e) {
